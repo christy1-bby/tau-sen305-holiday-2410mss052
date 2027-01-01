@@ -1,66 +1,153 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Multi-User Blog, Categories & Comments Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+TAU-SEN 305: Advanced Web Application Development (Holiday Practical Assignment)
 
-## About Laravel
+| | |
+| --- | --- |
+| **Full name** | Christiana Idowu |
+| **Matric number** | 24/10MSS052 |
+| **PHP version** | 8.1.10 |
+| **Laravel version** | 10.50.5 |
+| **JWT package** | php-open-source-saver/jwt-auth 2.7.3 |
+| **Database** | MySQL |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+A full-stack blog built with Laravel: a Blade website (Bootstrap 5) and a RESTful API secured with JWT.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Website (Blade + Bootstrap 5)**
 
-## Learning Laravel
+- Responsive layout
+- Public home page with paginated published posts
+- Category filter and search bar
+- Single post page with comments
+- Register, login and logout
+- Logged-in users can create, edit and delete their own posts
+- Logged-in users can post comments and delete their own comments
+- Validation messages and flash messages
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**REST API (`/api/v1`)**
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- Public: list categories, list posts (search, category filter, pagination), show one post
+- JWT protected: create, update and delete posts; add and delete comments
+- Laravel API Resources for JSON output
+- Proper status codes: 200, 201, 401, 403, 404, 422
+- Ownership checks with Policies (403 when a user changes another user's post or comment)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Database**
 
-## Laravel Sponsors
+- 4 tables: `users`, `categories`, `posts`, `comments` with foreign keys and Eloquent relationships
+- Migrations, factories and seeders (English sample data)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Setup
 
-### Premium Partners
+1. Clone the repository and open the folder:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+   ```
+   git clone <repository-url>
+   cd tau-sen305-holiday-2410mss052
+   ```
 
-## Contributing
+2. Install the PHP packages:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   ```
+   composer install
+   ```
 
-## Code of Conduct
+3. Copy the environment file and generate the keys:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```
+   copy .env.example .env
+   php artisan key:generate
+   php artisan jwt:secret
+   ```
 
-## Security Vulnerabilities
+4. Create an empty MySQL database named `tau_sen305_blog`, then open `.env` and set `DB_USERNAME` and `DB_PASSWORD` for your MySQL user.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. Create the tables and sample data:
 
-## License
+   ```
+   php artisan migrate --seed
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. Start the app:
+
+   ```
+   php artisan serve
+   ```
+
+   Open http://127.0.0.1:8000 for the website. The API is at http://127.0.0.1:8000/api/v1
+
+Bootstrap is loaded from a CDN, so no `npm` step is needed.
+
+## Test accounts
+
+| Email | Password |
+| --- | --- |
+| demo@example.com | password |
+| ada@example.com | password |
+| tunde@example.com | password |
+
+## API endpoints
+
+Base URL: `/api/v1`
+
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| POST | `/auth/register` | No | Create an account and get a token |
+| POST | `/auth/login` | No | Log in and get a JWT bearer token |
+| GET | `/auth/me` | JWT | Current user |
+| POST | `/auth/refresh` | JWT | Get a new token |
+| POST | `/auth/logout` | JWT | Invalidate the token |
+| GET | `/categories` | No | List categories |
+| GET | `/posts` | No | Published posts. Supports `?category=<slug>&search=<term>&page=2` |
+| GET | `/posts/{id}` | No | One published post with comments |
+| POST | `/posts` | JWT | Create a post |
+| PUT / PATCH | `/posts/{id}` | JWT (owner) | Update a post |
+| DELETE | `/posts/{id}` | JWT (owner) | Delete a post |
+| POST | `/posts/{id}/comments` | JWT | Add a comment |
+| DELETE | `/comments/{id}` | JWT (owner) | Delete a comment |
+
+Send the token as a header: `Authorization: Bearer <token>`.
+
+The exported Postman collection is in [`docs/api_collection.json`](docs/api_collection.json). It can be imported into Postman, Thunder Client or Bruno.
+
+## Screenshots
+
+### Website
+
+| Home page | Single post |
+| --- | --- |
+| ![Home](screenshots/web_home.png) | ![Post](screenshots/web_post.png) |
+
+### API tests (Thunder Client)
+
+| Login returns a JWT (200) | Create post (201) |
+| --- | --- |
+| ![Login](screenshots/login_200.png) | ![Create](screenshots/post_create_201.png) |
+
+| No token (401) | Validation error (422) |
+| --- | --- |
+| ![401](screenshots/post_create_401.png) | ![422](screenshots/post_create_422.png) |
+
+| Editing another user's post (403) | Unknown post (404) |
+| --- | --- |
+| ![403](screenshots/post_update_403.png) | ![404](screenshots/post_404.png) |
+
+## Project structure
+
+```
+app/
+  Http/Controllers/Api/V1/   AuthController, PostController, CommentController, CategoryController
+  Http/Controllers/Web/      AuthController, HomeController, PostController, CommentController
+  Http/Requests/             Api/ and Web/ form requests
+  Http/Resources/            API resources
+  Models/                    User, Category, Post, Comment
+  Policies/                  PostPolicy, CommentPolicy
+database/                    migrations, factories, seeders
+resources/views/             Blade templates (layouts, auth, posts, home)
+routes/web.php               website routes
+routes/api.php               JWT-protected API routes
+docs/api_collection.json     Postman/Thunder Client collection
+screenshots/                 website and API screenshots
+```
